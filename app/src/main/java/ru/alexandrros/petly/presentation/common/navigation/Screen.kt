@@ -8,6 +8,7 @@ sealed class Screen(val route: String) {
     data object Specialists : Screen("specialists")
     data object Profile : Screen("profile")
     data object Requests : Screen("requests")
+    data object Chats : Screen("chats")
     data object AddPet : Screen("add_pet")
     data object PetDetail : Screen("pet_detail/{petId}") {
         fun createRoute(petId: String) = "pet_detail/$petId"
@@ -25,5 +26,8 @@ sealed class Screen(val route: String) {
     object EditProfile : Screen("edit_profile")
     data object UserDetail : Screen("user_detail/{userId}") {
         fun createRoute(userId: String) = "user_detail/$userId"
+    }
+    data object Chat : Screen("chat/{requestId}") {
+        fun createRoute(requestId: String) = "chat/$requestId"
     }
 }

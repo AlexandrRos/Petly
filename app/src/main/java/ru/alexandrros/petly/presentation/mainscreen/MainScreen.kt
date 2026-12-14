@@ -5,10 +5,10 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +34,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import ru.alexandrros.petly.presentation.chat.ChatScreen
+import ru.alexandrros.petly.presentation.chat.ChatsScreen
 import ru.alexandrros.petly.presentation.common.components.LocalBottomBarHeight
 import ru.alexandrros.petly.presentation.common.navigation.Screen
 import ru.alexandrros.petly.presentation.mainscreen.model.TabInfo
@@ -57,7 +59,7 @@ fun MainScreen(
     val bottomNavItems = listOf(
         TabInfo(Screen.Pets, "Ваши питомцы", Icons.Filled.Pets),
         TabInfo(Screen.Requests, "Заявки", Icons.Filled.Newspaper),
-        TabInfo(Screen.Specialists, "Специалисты", Icons.Filled.Search),
+        TabInfo(Screen.Chats, "Чаты", Icons.AutoMirrored.Filled.Chat),
         TabInfo(Screen.Profile, "Аккаунт", Icons.Filled.AccountCircle)
     )
 
@@ -72,7 +74,7 @@ fun MainScreen(
     val rootRoutes = setOf(
         Screen.Pets.route,
         Screen.Requests.route,
-        Screen.Specialists.route,
+        Screen.Chats.route,
         Screen.Profile.route
     )
 
@@ -186,6 +188,14 @@ fun MainScreen(
                     )
                 }
 
+                composable(Screen.Chats.route) {
+                    ChatsScreen(
+                        onChatClick = { requestId ->
+                            nestedNavController.navigate(Screen.Chat.createRoute(requestId))
+                        }
+                    )
+                }
+
                 composable(
                     route = Screen.UserDetail.route,
                     arguments = listOf(navArgument("userId") { type = NavType.StringType })
@@ -280,10 +290,22 @@ fun MainScreen(
                         requestId = requestId,
                         onBackClick = safePopBackStack,
                         onUserClick = { userId ->
-                            nestedNavController.navigate(
-                                Screen.UserDetail.createRoute(userId)
-                            )
+                            nestedNavController.navigate(Screen.UserDetail.createRoute(userId))
+                        },
+                        onChatClick = {
+                            nestedNavController.navigate(Screen.Chat.createRoute(requestId))
                         }
+                    )
+                }
+
+                composable(
+                    route = Screen.Chat.route,
+                    arguments = listOf(navArgument("requestId") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    val requestId = backStackEntry.arguments?.getString("requestId") ?: ""
+                    ChatScreen(
+                        requestId = requestId,
+                        onBackClick = safePopBackStack
                     )
                 }
 

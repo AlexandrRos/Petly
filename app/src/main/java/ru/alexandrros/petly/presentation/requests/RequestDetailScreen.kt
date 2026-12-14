@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
@@ -79,6 +80,7 @@ fun RequestDetailScreen(
     requestId: String,
     onBackClick: () -> Unit,
     onUserClick: (userId: String) -> Unit,
+    onChatClick: () -> Unit,
     viewModel: RequestDetailViewModel = koinViewModel(
         parameters = { parametersOf(requestId) }
     )
@@ -115,6 +117,14 @@ fun RequestDetailScreen(
                     }
                 },
                 actions = {
+                    if (uiState.canChat) {
+                        IconButton(onClick = onChatClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.Chat,
+                                contentDescription = "Открыть чат"
+                            )
+                        }
+                    }
                     if (uiState.isOwner) {
                         when (uiState.deletionState) {
                             DeletionState.IDLE, DeletionState.ERROR -> {
