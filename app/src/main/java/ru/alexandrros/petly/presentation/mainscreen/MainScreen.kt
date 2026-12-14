@@ -34,6 +34,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import ru.alexandrros.petly.presentation.chat.ChatScreen
 import ru.alexandrros.petly.presentation.common.components.LocalBottomBarHeight
 import ru.alexandrros.petly.presentation.common.navigation.Screen
 import ru.alexandrros.petly.presentation.mainscreen.model.TabInfo
@@ -280,10 +281,22 @@ fun MainScreen(
                         requestId = requestId,
                         onBackClick = safePopBackStack,
                         onUserClick = { userId ->
-                            nestedNavController.navigate(
-                                Screen.UserDetail.createRoute(userId)
-                            )
+                            nestedNavController.navigate(Screen.UserDetail.createRoute(userId))
+                        },
+                        onChatClick = {
+                            nestedNavController.navigate(Screen.Chat.createRoute(requestId))
                         }
+                    )
+                }
+
+                composable(
+                    route = Screen.Chat.route,
+                    arguments = listOf(navArgument("requestId") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    val requestId = backStackEntry.arguments?.getString("requestId") ?: ""
+                    ChatScreen(
+                        requestId = requestId,
+                        onBackClick = safePopBackStack
                     )
                 }
 

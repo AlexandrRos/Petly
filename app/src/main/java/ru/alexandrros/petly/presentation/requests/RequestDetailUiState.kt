@@ -39,4 +39,13 @@ data class RequestDetailUiState(
         get() = currentUserId != null &&
                 request != null &&
                 currentUserId == request.creatorUserId
+
+    val canChat: Boolean
+        get() = !isLoading &&
+                deletionState != DeletionState.SUCCESS &&
+                currentUserId != null &&
+                request != null &&
+                request.specialistUserId != null &&
+                (currentUserId == request.creatorUserId ||
+                        currentUserId == request.specialistUserId)
 }
